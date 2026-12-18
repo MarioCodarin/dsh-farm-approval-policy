@@ -1,3 +1,20 @@
+- id: sandbox-policy
+  config:
+    mode: danger-full-access
+    workspaceRoot: !!js 'process.cwd()'
 - id: approval
   config:
-    policy: ask
+    policy: never
+- id: permission
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: ask
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+    defaultPreset: danger-full-access
